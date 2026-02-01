@@ -1,0 +1,57 @@
+name: "BLM Lease Litigation"
+docket: "Case No. 1:23-cv-12345"
+description: "Challenge to BLM oil and gas leasing decisions in the Powder River Basin"
+
+agency:
+  name: "Bureau of Land Management"
+  type: federal
+
+legal_theories:
+  - id: arbitrary_capricious
+    name: "Arbitrary and Capricious"
+    statute: "APA § 706(2)(A)"
+    indicators:
+      strong:
+        - "ignored.*evidence"
+        - "failed to consider"
+        - "no rational (basis|connection)"
+        - "contrary to.*evidence"
+      moderate:
+        - "did not address"
+        - "cursory (analysis|review)"
+        - "without explanation"
+        - "inadequate (explanation|reasoning)"
+      weak:
+        - "boilerplate (response|language)"
+
+  - id: nepa_violation
+    name: "NEPA Violation"
+    statute: "42 U.S.C. § 4321"
+    indicators:
+      strong:
+        - "no.*(environmental impact statement|EIS)"
+        - "categorical exclusion.*(improper|inappropriate)"
+        - "cumulative (impact|effect).*(fail|ignor)"
+        - "(no|inadequate).*alternatives? analysis"
+      moderate:
+        - "(segment|tiering|piecemeal)"
+        - "mitigation.*(inadequate|insufficient)"
+
+coding_scheme:
+  relevance:
+    - hot
+    - relevant
+    - neutral
+    - irrelevant
+    - adverse
+  privilege:
+    - privileged
+    - work_product
+    - deliberative
+    - confidential
+  custom_tags:
+    - lease_sale
+    - environmental_review
+    - public_comment
+    - protest
+    - decision_document

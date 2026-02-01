@@ -1,0 +1,23 @@
+# ARRS Configuration
+# Copy this file and adjust for your setup
+
+database:
+  path: "arrs.db"
+
+ocr:
+  enabled: true
+  language: "eng"
+
+search:
+  semantic_enabled: false
+  embedding_model: "all-MiniLM-L6-v2"
+
+claude:
+  enabled: false
+  model: "claude-sonnet-4-20250514"
+  # Set ANTHROPIC_API_KEY environment variable or specify here
+  api_key: ""
+
+export:
+  default_format: "markdown"
+  obsidian_vault: ""

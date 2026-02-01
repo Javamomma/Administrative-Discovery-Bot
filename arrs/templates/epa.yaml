@@ -1,0 +1,63 @@
+name: "EPA Template"
+agency:
+  name: "Environmental Protection Agency"
+  type: federal
+
+legal_theories:
+  - id: arbitrary_capricious
+    name: "Arbitrary and Capricious"
+    statute: "APA § 706(2)(A)"
+    indicators:
+      strong:
+        - "ignored.*evidence"
+        - "failed to consider"
+        - "contrary to.*evidence"
+      moderate:
+        - "did not address"
+        - "without explanation"
+
+  - id: clean_air_act
+    name: "Clean Air Act Violation"
+    statute: "42 U.S.C. § 7401"
+    indicators:
+      strong:
+        - "(NAAQS|national ambient air quality).*(fail|violat)"
+        - "best available (control )?technology.*(fail|ignor)"
+        - "new source review.*(fail|bypass|circumvent)"
+      moderate:
+        - "emission.*(exceed|limit|standard)"
+        - "attainment.*(fail|non)"
+        - "state implementation plan"
+
+  - id: clean_water_act
+    name: "Clean Water Act Violation"
+    statute: "33 U.S.C. § 1251"
+    indicators:
+      strong:
+        - "discharge.*without.*permit"
+        - "NPDES.*(violat|fail)"
+        - "water quality standard.*(exceed|violat)"
+      moderate:
+        - "total maximum daily load"
+        - "effluent.*(limit|standard)"
+        - "wetland.*(fill|destroy|impact)"
+
+coding_scheme:
+  relevance:
+    - hot
+    - relevant
+    - neutral
+    - irrelevant
+    - adverse
+  privilege:
+    - privileged
+    - work_product
+    - deliberative
+    - confidential
+  custom_tags:
+    - permit_document
+    - enforcement_action
+    - monitoring_data
+    - compliance_report
+    - public_comment
+    - rulemaking

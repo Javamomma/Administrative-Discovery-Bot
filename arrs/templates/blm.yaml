@@ -1,0 +1,86 @@
+name: "BLM Template"
+agency:
+  name: "Bureau of Land Management"
+  type: federal
+  parent: "Department of the Interior"
+
+legal_theories:
+  - id: arbitrary_capricious
+    name: "Arbitrary and Capricious"
+    statute: "APA § 706(2)(A)"
+    indicators:
+      strong:
+        - "ignored.*evidence"
+        - "failed to consider"
+        - "no rational (basis|connection)"
+        - "contrary to.*evidence"
+      moderate:
+        - "did not address"
+        - "cursory (analysis|review)"
+        - "without explanation"
+        - "inadequate (explanation|reasoning)"
+      weak:
+        - "boilerplate (response|language)"
+
+  - id: nepa_violation
+    name: "NEPA Violation"
+    statute: "42 U.S.C. § 4321"
+    indicators:
+      strong:
+        - "no.*(environmental impact statement|EIS)"
+        - "categorical exclusion.*(improper|inappropriate)"
+        - "cumulative (impact|effect).*(fail|ignor)"
+        - "(no|inadequate).*alternatives? analysis"
+      moderate:
+        - "(segment|tiering|piecemeal)"
+        - "mitigation.*(inadequate|insufficient)"
+        - "endangered species.*(fail|ignor)"
+      weak:
+        - "environmental assessment"
+
+  - id: flpma_violation
+    name: "FLPMA Violation"
+    statute: "43 U.S.C. § 1701"
+    description: "Federal Land Policy and Management Act violations"
+    indicators:
+      strong:
+        - "multiple.use.*(fail|violat|ignor)"
+        - "resource management plan.*(inconsistent|violat)"
+        - "unnecessary.*degradation"
+      moderate:
+        - "land use plan"
+        - "sustained yield"
+        - "public interest"
+
+coding_scheme:
+  relevance:
+    - hot
+    - relevant
+    - neutral
+    - irrelevant
+    - adverse
+  privilege:
+    - privileged
+    - work_product
+    - deliberative
+    - confidential
+  custom_tags:
+    - lease_document
+    - environmental_review
+    - public_comment
+    - internal_memo
+    - correspondence
+    - decision_document
+    - appeal
+
+document_types:
+  - "Environmental Impact Statement"
+  - "Environmental Assessment"
+  - "Finding of No Significant Impact"
+  - "Record of Decision"
+  - "Resource Management Plan"
+  - "Instruction Memorandum"
+  - "Public Comment"
+  - "Lease Agreement"
+  - "Right of Way Grant"
+  - "Protest Resolution"
